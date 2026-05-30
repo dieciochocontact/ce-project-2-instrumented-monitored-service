@@ -1,0 +1,39 @@
+{
+  "sns_topic": {
+    "name": "project2-alerts",
+    "arn": "arn:aws:sns:us-east-1:101551113442:project2-alerts",
+    "subscription": "dieciochocontact@gmail.com"
+  },
+  "alarms": [
+    {
+      "name": "CPU-High",
+      "metric": "CPUUtilization",
+      "namespace": "AWS/EC2",
+      "threshold": 80,
+      "statistic": "Average",
+      "period": 300,
+      "evaluation_periods": 2,
+      "description": "CPU above 80% for 10 minutes"
+    },
+    {
+      "name": "High-Error-Rate",
+      "metric": "ErrorCount",
+      "namespace": "ProjectObservability",
+      "threshold": 10,
+      "statistic": "Sum",
+      "period": 300,
+      "evaluation_periods": 1,
+      "description": "Error rate above 10 in 5 minutes"
+    },
+    {
+      "name": "High-Latency",
+      "metric": "APILatency",
+      "namespace": "ProjectObservability",
+      "threshold": 1000,
+      "statistic": "Average",
+      "period": 300,
+      "evaluation_periods": 2,
+      "description": "API latency above 1000ms"
+    }
+  ]
+}
