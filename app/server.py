@@ -6,12 +6,17 @@ import time
 import uuid
 from datetime import datetime
 
-# Configure structured logging
+# Configure logging to file AND terminal
 logging.basicConfig(
     format='%(message)s',
     level=logging.INFO
 )
 logger = logging.getLogger(__name__)
+
+# File handler for CloudWatch Agent
+file_handler = logging.FileHandler('/home/ec2-user/app.log')
+file_handler.setLevel(logging.INFO)
+logger.addHandler(file_handler)
 
 app = Flask(__name__)
 cloudwatch = boto3.client('cloudwatch', region_name='us-east-1')
@@ -27,7 +32,9 @@ def log(level, message, **kwargs):
         "correlation_id": kwargs.get("correlation_id", str(uuid.uuid4())),
         **kwargs
     }
-    print(json.dumps(entry))
+    log_line = json.dumps(entry)
+    print(log_line)
+    logger.info(log_line)
 
 def publish_metric(name, value, unit="Count"):
     try:
